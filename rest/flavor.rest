@@ -1,0 +1,29 @@
+@HOST = localhost
+@SCHEME = http
+@TOKEN = someToken
+
+
+### Downgrade to drive
+@flavor = "drive"
+PATCH {{SCHEME}}://{{HOST}}/api/flavor/drive HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### Upgrade to hub
+@flavor = "hub"
+PATCH {{SCHEME}}://{{HOST}}/api/flavor/hub HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+
+### store/enable
+@store_operation = "enable"
+PATCH {{SCHEME}}://{{HOST}}/api/store/enable HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### store/disable
+@store_operation = "disable"
+PATCH {{SCHEME}}://{{HOST}}/api/store/disable HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json

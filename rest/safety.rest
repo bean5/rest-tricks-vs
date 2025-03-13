@@ -1,0 +1,14 @@
+@HOST = localhost
+@SCHEME = http
+@TOKEN = someToken
+
+
+### backup
+GET {{SCHEME}}://{{HOST}}/api/safety/backup/config HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### restore
+PATCH {{SCHEME}}://{{HOST}}/api/safety/restore/config HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json

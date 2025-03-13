@@ -1,0 +1,73 @@
+@TOKEN = someToken
+@HOST = localhost
+@SCHEME = http
+@user_id = admin
+
+
+### user/create random user
+# Note: user_id needs to follow Linux user_id standards
+# User can log in as user_id or by email address
+@user_id = changeme-{{$randomInt 0 100}}_-space period .
+@display_name = {{user_id}}
+@email = test@test.com
+@password = changeme-{{$randomInt 0 100}}
+POST {{SCHEME}}://{{HOST}}/api/user/{{user_id}}/{{display_name}}/{{email}}/{{password}} HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+
+### user/create random user using email address
+# Note: user_id needs to follow Linux user_id standards
+# User can log in as user_id or by email address
+@user_id = changeme-{{$randomInt 0 100}}_-.@gmail.com.com
+@display_name = test 1.display_-
+@email = test@test.com
+@password = changeme-{{$randomInt 0 100}}
+POST {{SCHEME}}://{{HOST}}/api/user/{{user_id}}/{{display_name}}/{{email}}/{{password}} HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+
+### user/create custom user
+# @prompt user_id username (not email address)
+# @prompt display_name User's real name
+# @prompt email User's email address
+# @prompt password password
+POST {{SCHEME}}://{{HOST}}/api/user/{{user_id}}/{{display_name}}/{{email}}/{{password}} HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### user count
+GET {{SCHEME}}://{{HOST}}/api/user/count HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### user/list
+GET {{SCHEME}}://{{HOST}}/api/user/list HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### user/list_expanded
+GET {{SCHEME}}://{{HOST}}/api/user/list_expanded?offset=0&count=1 HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+
+### info/{{user}}
+# @prompt user_id user_id
+GET {{SCHEME}}://{{HOST}}/api/user/{{user_id}} HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+
+### disable user
+# @prompt username username
+PATCH {{SCHEME}}://{{HOST}}/api/user/{{username}}/toggle/disable HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### enable/user
+# @prompt username username
+PATCH {{SCHEME}}://{{HOST}}/api/user/{{username}}/toggle/enable HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json

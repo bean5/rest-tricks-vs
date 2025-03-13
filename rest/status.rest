@@ -1,0 +1,24 @@
+@HOST = localhost
+@SCHEME = http
+@TOKEN = someToken
+
+
+### user/count
+GET {{SCHEME}}://{{HOST}}/api/user/count HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### hello
+GET {{SCHEME}}://{{HOST}}/api/hello HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### ok
+GET {{SCHEME}}://{{HOST}}/api/ok HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### status
+GET {{SCHEME}}://{{HOST}}/api/status HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json

@@ -1,0 +1,41 @@
+@group_name = test_group-space period .
+@HOST = localhost
+@SCHEME = http
+@TOKEN = someToken
+@user_id = user
+
+
+### list groups
+GET {{SCHEME}}://{{HOST}}/api/group
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### Create a group
+POST {{SCHEME}}://{{HOST}}/api/group/{{group_name}}
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### add user to a group
+PUT {{SCHEME}}://{{HOST}}/api/group/{{group_name}}/{{user_id}}
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### list users of a group
+GET {{SCHEME}}://{{HOST}}/api/group/{{group_name}}
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### remove user from a group
+DELETE {{SCHEME}}://{{HOST}}/api/group/{{group_name}}/{{user_id}}
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### list users of a group
+GET {{SCHEME}}://{{HOST}}/api/group/{{group_name}}
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### DELETE a group
+DELETE {{SCHEME}}://{{HOST}}/api/group/{{group_name}}
+Authorization: Bearer {{TOKEN}}
+content-type: application/json

@@ -1,0 +1,24 @@
+@TOKEN = someToken
+@HOST = localhost
+@SCHEME = http
+
+
+### enable support
+PATCH {{SCHEME}}://{{HOST}}/api/support/enable HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### disable support
+PATCH {{SCHEME}}://{{HOST}}/api/support/disable HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### info/admin
+GET {{SCHEME}}://{{HOST}}/api/user/admin HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json
+
+### info/support
+GET {{SCHEME}}://{{HOST}}/api/user/support HTTP/1.1
+Authorization: Bearer {{TOKEN}}
+content-type: application/json

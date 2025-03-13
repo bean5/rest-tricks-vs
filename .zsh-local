@@ -1,0 +1,7 @@
+# General debug
+alias proot="cd $(git rev-parse --show-toplevel); # alias proot"
+
+# Tests
+alias testbash="cd $(git rev-parse --show-toplevel)/scripts/email-test/; ./test-bash.sh; popd; # alias testbash"
+alias testpython="cd $(git rev-parse --show-toplevel)/scripts/email-test/; python test-python.py; popd; # alias testpython"
+alias test="testpython; # alias test"
